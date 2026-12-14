@@ -1,16 +1,16 @@
 {
   "name": "molecularrag",
   "displayName": "MolecularRAG",
-  "version": "1.5.11",
-  "description": "Your own PDF and EPUB books and documents in Claude, through the MolecularRAG connector: answers cited to the printed page, figures shown and zoomed, and artifacts (slides, cheat sheets, plans, quizzes, interactive pages) built from the book's own tables, formulas, terms and figures. Also exams to practise on and review cards.",
+  "version": "1.5.13",
+  "description": "Your own PDF and EPUB books and documents in Claude, through the MolecularRAG connector: answers cited to the printed page, interactive figure viewer, knowledge graph explorer, interactive study artifacts (calculators, simulators, draggable live figures, quizzes, flashcards, study sheets), open-access textbooks, exams and review cards.",
   "author": {
     "name": "MolecularRAG",
     "url": "https://molecularrag.com"
   },
   "homepage": "https://molecularrag.com",
   "repository": "https://github.com/alessandrolacedra/molecularrag-claude-plugin",
-  "documentationUrl": "https://molecularrag.com/claude",
-  "supportUrl": "https://molecularrag.com/support",
+  "documentationUrl": "https://molecularrag.com/claude?lang=en",
+  "supportUrl": "https://molecularrag.com/support?lang=en",
   "privacyPolicyUrl": "https://molecularrag.com/privacy?lang=en",
   "termsOfServiceUrl": "https://molecularrag.com/terms?lang=en",
   "keywords": [
