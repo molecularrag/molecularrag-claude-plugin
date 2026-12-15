@@ -1,7 +1,7 @@
 {
   "name": "molecularrag",
   "displayName": "MolecularRAG",
-  "version": "1.5.14",
+  "version": "1.5.15",
   "description": "Your own PDF and EPUB books and documents in Claude, through the MolecularRAG connector: answers cited to the printed page, interactive figure viewer, knowledge graph explorer, interactive study artifacts (calculators, simulators, draggable live figures, quizzes, flashcards, study sheets), open-access textbooks, exams and review cards.",
   "author": {
     "name": "MolecularRAG",
@@ -25,6 +25,6 @@
     "study",
     "exams"
   ],
-  "license": "MIT",
+  "license": "Proprietary",
   "icon": ".claude-plugin/icon.png"
 }
