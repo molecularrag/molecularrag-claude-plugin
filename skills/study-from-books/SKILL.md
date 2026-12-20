@@ -58,7 +58,7 @@ Batch several items (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`
 
 ## 4. Explain a chapter
 - With a known book, `read_book(book, row="12", mode="start", max_chars=3500)` opens the earliest readable section in one call. Substitute the chapter number or title. `mode="section"` reads the named row (implicit with a path or `max_chars`, 512–8000).
-- Continue with `read_book(book, row=navigation.path, cursor=next_cursor)` until `next_cursor` is null before using `navigation.next`, `navigation.previous` or `navigation.parent` as `row`.
+- Use `path` from `navigation` in `read_book(book, row=path, cursor=next_cursor)` until `next_cursor` is null. Then use `next`, `previous` or `parent` from `navigation` as `row`.
 - Only for requested extras use `artifact_kit(book, row=<chapter row>, parts=["figures"])` or `parts=["glossary"]`.
 - Explain one section at a time, in the book's order. Cite its pages or EPUB section. To show figures use `present` once, then `move_viewer(book, figure_id=...)`. Ask two or three questions on it. On request, `mark_review_card(book, cards=[...])` keeps them as review cards, in one call. Continue when the person says so.
 
@@ -82,11 +82,11 @@ Batch several items (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`
 ## 7. Building something from a book
 - `artifact_kit(book, row, terms=[...])` (~16k, cited): tables, LaTeX formulas (`kind`: display, inline, value), quiz, glossary, figures (`kind`), `suggested_outline`. Unlike `book_card(row=...)`, `artifact_kit(row=...)` requires the exact `row` key returned by `book_card`. Filter `parts=["formulas"]` (also tables, quiz, glossary, figures, map). `focus=<topic>` ranks formulas.
 - Keep pages. For cuts (`truncated_parts`, counts, notes), read the rest or say it is partial. If `has_image` is false, use text only. Show formulas in LaTeX as given. Leave unstated symbols/values blank (`not_defined_here`).
-- Replace partial quizzes with `artifact_kit(book, row, parts=["quiz"])`. Append pages using `quiz_count.next_offset` as `quiz_offset` until absent.
+- Replace partial quizzes with `artifact_kit(book, row, parts=["quiz"])`. Append pages using `next_offset` from `quiz_count` as `quiz_offset` until absent.
 - `artifact_kit` `scope="book"` accepts ONLY `parts=["glossary"]` or `["map"]`. Report `missing`.
 - HTML decks: collapse grids at `@media (max-width: 900px)`, slides `min-height: 0; overflow-y: auto`, optional book `style` on `:root`, no heavy figure borders.
 - KG (free): `explore_kg(book, layer=...)` (`auto`|`concept_map`|`structure`|`references`|`entities`; `focus`, `path_from`/`path_to`, `overlays`, `max_nodes`); Q&A -> `answer`.
-- `study_artifact`: Reuse its valid signed link verbatim without a tool (same chat, account, scope, book and item only). Never invent links. Books only. Missing/expired? Use `study_artifact_status` with book and saved key. Omit key if unknown or latest unclear. `action="render"` draws free from `spec={title, layout, state, blocks}` (`studio`|`document`|`slides`|`split`; vars in `state.params`; blocks: `narrative`, `controls`, `metrics`, `data_view`, `formula`+`display`, `visual`, `sequence`, `recall`, `book_page`, `book_figure`).
+- `study_artifact`: Reuse its valid signed link verbatim without a tool (same chat, account, scope, book and item only). Never invent links. Books only. Missing/expired? Use `study_artifact_status` with book and saved key. Omit key if unknown or latest unclear. `action="render"` draws free from `spec={title, layout, state, blocks}` (`studio`|`document`|`slides`|`split`; vars in `params` under `state`; blocks: `narrative`, `controls`, `metrics`, `data_view`, `formula`+`display`, `visual`, `sequence`, `recall`, `book_page`, `book_figure`).
 - `action="generate"` (pass `confirm_eur` only after user confirms quote): `kind="compose"`, `layout="studio"` for calculators/simulators (`book` optional; live-drivable); `kind="live_figure"` (`row` required) for draggable plots. Templates are not drivable.
 - Free: `drive_artifact(artifact_id=..., commands=[{cmd, ...}])` drives open `compose` widgets (`connected: true`); omit `commands` to inspect.
 
