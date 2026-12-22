@@ -4,7 +4,7 @@ description: "Use when asked to read or upload a book, textbook, paper, libro, c
 license: Proprietary
 metadata:
   author: MolecularRAG
-  version: "1.5.21"
+  version: "1.5.22"
   tags:
     - books
     - pdf
@@ -86,11 +86,12 @@ Batch (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one cal
 - HTML decks: `@media (max-width: 900px)` grids, `min-height: 0; overflow-y: auto` slides, book `style` on `:root`, no heavy figure borders.
 - KG (free): `explore_kg(book, layer=...)` (`auto`|`concept_map`|`structure`|`references`|`entities`; `focus`, `path_from`/`path_to`, `overlays`, `max_nodes`).
 - `study_artifact`: reuse valid signed link verbatim without a tool (same chat, account, scope, book/item; never invent). Books only. Missing/expired: `study_artifact_status` with book and saved key. Omit key if unknown or latest unclear. `action="render"` draws free from `spec={title, layout, state, blocks}` (`studio`|`document`|`slides`|`split`). Put variables in `params` under `state`. Blocks include `narrative`, `controls`, `metrics`, `data_view`, `formula`+`display`, `visual`, `sequence`, `recall`, `book_page`, `book_figure`.
+- Use render for simple calculators. Include a book_figure block only with an exact figure_id from the book.
 - `action="generate"` (`confirm_eur` after quote yes): `kind="compose"`, `layout="studio"` (calculators/simulators; `book` optional; drivable); `kind="live_figure"` (`row` req). Templates not drivable.
 - Free: `drive_artifact(artifact_id=..., commands=[{cmd, ...}])` drives open `compose` (`connected: true`); no `commands` inspects.
 
 ## 8. Adding a book
-- Chat PDF/EPUB (up to 400 MB if `add_book_file` exists): `add_book_file(file=..., title=...)` quotes/links without charging. From device (up to 500 MiB) or when `add_book_file` is absent (chat files do not reach `add_material`): `add_material(kind="pdf")` (`"epub"`, `title`) links to pick/price/confirm.
+- Before a personal upload or link get explicit confirmation of upload rights, separate from price. Chat PDF/EPUB (up to 400 MB if `add_book_file` exists): `add_book_file(file=..., title=..., rights_confirmed=true)` quotes without charging. From device (up to 500 MiB) or when `add_book_file` is absent (chat files do not reach `add_material`): `add_material(kind="pdf", rights_confirmed=true)` (or `"epub"`, optional `title`) links to pick, see price, and confirm.
 - Uploads go to MolecularRAG: check privacy and copyright before uploading sensitive or private material, and confirm.
 - Open catalog (free): `search_open_books(query=...)` (`translation=<English>`, `queries=[...]`). `already_on_shelf`/`ready_shared`: read `book`; else `add_material(kind="open", open_id=...)` (instant if `prebuilt_available`).
 - `not_in_catalog`: offer `request_open_book(topic=..., translation=...)` (title, subject, arXiv/GitHub URL, minutes); for linked papers/repos, queue that instead of asking the person to upload the file again (`add_material` only if they have a file).
@@ -108,7 +109,7 @@ Batch (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one cal
 - Lookup: `list_books(query="deep learning")`; `answer(book="<slug>", question="Come funziona il padding?", translation="How does padding work?")`; `read_book(book="<slug>", pages="250-251")`.
 - Viewer: `present(book="<slug>", figure_ids=["<figure_id>"], heading="Max-pooling")`; `move_viewer(book="<slug>", viewer="<id>", label="Output", zoom="in")`.
 - Kits: `artifact_kit(book="<slug>", row="<row>", parts=["formulas", "figures"])`; `artifact_kit(book="<book_slug>", scope="book", parts=["map", "glossary"])`.
-- Widgets: `study_artifact(book="<slug>", row="<row>", kind="compose", layout="studio", focus="calculator")`; `study_artifact(book="<slug>", row="<row>", kind="live_figure")`; `study_artifact(action="render", spec={"layout": "document", "title": "Notes", "blocks": [{"type": "narrative", "body": "..."}]})`; `drive_artifact(artifact_id="<id>", commands=[{"cmd": "highlight", "target": "b0"}])`.
+- For a simple calculator use `study_artifact(action="render", kind="compose", spec={"title":"Double","layout":"studio","state":{"params":[{"key":"x","label":"Input","min":0,"max":10,"step":1,"initial":2}],"derived":[{"key":"y","expr":"2*x"}]},"blocks":[{"type":"controls","params":["x"]},{"type":"metrics","items":[{"key":"y","label":"Double"}]}]})`. `study_artifact(book="<slug>", row="<row>", kind="live_figure")`; `study_artifact(action="render", spec={"layout": "document", "title": "Notes", "blocks": [{"type": "narrative", "body": "..."}]})`; `drive_artifact(artifact_id="<id>", commands=[{"cmd": "highlight", "target": "b0"}])`.
 - KG: `explore_kg(book="<slug>", layer="concept_map")`.
 - Open catalog: `search_open_books(query="calcolo", translation="calculus")`; if ready read `book`, else `add_material(kind="open", open_id="<id>")`.
 
