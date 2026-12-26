@@ -13,7 +13,8 @@ exam or a new book, and how to cite the printed page.
 1. Add the plugin, then connect MolecularRAG from the plugin's **Connectors** tab. You sign in
    to your MolecularRAG account; the connector reads the books on that account plus curated
    open-access textbooks from MolecularRAG's catalog.
-2. Ask about one of your books: "What does chapter 3 of my biology book say about
+2. Start with a book every account can read: "Using the book Cell Membranes, why does a red blood cell burst in pure water? Show me the figure."
+   Then ask about your own: "What does chapter 3 of my biology book say about
    membrane transport?", "Show me the figure on the sodium pump", "Open the concept graph for
    chapter 2", "Build an interactive calculator or live figure from chapter 5", "Quiz me on
    part 2 of my exam", "Find an open-access calculus textbook".

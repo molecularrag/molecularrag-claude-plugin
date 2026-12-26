@@ -4,7 +4,7 @@ description: "Use when asked to read or upload a book, textbook, paper, libro, c
 license: Proprietary
 metadata:
   author: MolecularRAG
-  version: "1.5.23"
+  version: "1.5.24"
   tags:
     - books
     - pdf
