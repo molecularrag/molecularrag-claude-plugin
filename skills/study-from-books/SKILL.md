@@ -4,7 +4,7 @@ description: "Use when asked to read or upload a book, textbook, paper, libro, c
 license: Proprietary
 metadata:
   author: MolecularRAG
-  version: "1.5.24"
+  version: "1.5.26"
   tags:
     - books
     - pdf
@@ -28,7 +28,7 @@ Batch (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one cal
 ## Instructions
 
 ## 1. Locate a book
-- `list_books(query=<title/author>)` returns the `book` slug (which is not its title). No `query`: shelf headed by the signed-in account and credit; trim with `compact=true`, `limit`, and `offset`.
+- A book's exact title works as `book`. `list_books(query=<title/author>)` returns the slug. No `query`: shelf headed by the signed-in account and credit; use `compact=true`, `limit`, and `offset` on large/repeat shelves (omit `compact` for new/empty shelves, authors, sizes, or other details).
 - Refused with a corrected slug: call again with that name. Multi-volume: pick the volume matching the requested chapter or figure. Ask only when several books fit.
 - `search_shelf(query)` finds books on a topic; cross-language: add `translations={"en": "..."}`.
 - Map/stale path: `book_card(book, view="index")`; sections: `book_card(book, row="12", view="index", limit=5)`. Filter `query`, pass `next_offset` as `offset`. Only `book_card`/`read_book` accept `@path`; else copy exact `row`. Small PDF only: `read_book(book, full=true)` (coverage unverified).
@@ -100,6 +100,7 @@ Batch (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one cal
 ## 9. How to lay out an answer
 - Written chat: Markdown, headings in map order, bold key terms, short bullets with pages, LaTeX formulas, tables only for comparisons.
 - Voice chat: no Markdown or symbols, short spoken sentences, one section per turn, ending with a question; send tables, lists, or formulas to chat text and mention them.
+- With a viewer or study card open, keep explanations brief (3-5 lines, point to what is shown) unless asked for detail.
 - Always cite the printed page and printed figure numbers.
 
 ## 10. Citing and safety
@@ -124,7 +125,7 @@ Batch (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one cal
 
 | Symptom | Cause | Action |
 | --- | --- | --- |
-| Wrong `book` | Title | Retry refusal's `book` slug or `list_books`. |
+| Wrong `book` | Near title | Retry refusal's `book` slug or `list_books`. |
 | `answer` `weak` | Language | Check passages; retry `translation=`. |
 | `read_book(..., whole=true)` too large | Budget | Use `answer(book, question, row=<row>)`/child. |
 | `present` `unconfirmed`/`never-connected` | Unproven | Describe in text, share link. |

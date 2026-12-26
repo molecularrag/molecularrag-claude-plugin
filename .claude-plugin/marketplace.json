@@ -9,7 +9,7 @@
     {
       "name": "molecularrag",
       "source": "./",
-      "description": "Your own PDF and EPUB books and documents in Claude, through the MolecularRAG connector: answers cited to the printed page, interactive figure viewer, knowledge graph explorer, interactive study artifacts (calculators, simulators, draggable live figures, quizzes, flashcards, study sheets), open-access textbooks, exams and review cards."
+      "description": "Explore PDFs and EPUBs in Claude: the manuals, papers and books of your MolecularRAG library. Find passages, open the original figures and tables, and check each answer against the printed page or section it cites. Also concept maps, interactive calculators, open-access books, quizzes, exams and review cards."
     }
   ]
 }
