@@ -4,7 +4,7 @@ description: "Use when asked to read or upload a book, textbook, paper, libro, c
 license: Proprietary
 metadata:
   author: MolecularRAG
-  version: "1.5.22"
+  version: "1.5.23"
   tags:
     - books
     - pdf
@@ -49,8 +49,9 @@ Batch (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one cal
 
 ## 3. Figures: looking is not showing
 - `book_figure(book, figure_id=...)` (`label=`, or `figure_ids=[...]` for several in one call): YOU inspect labels; person sees nothing.
-- SHOW: never guess a `figure_id`; copy from `answer`, `search_book(book, query=<label>, how="words", kind="figure")`, `read_book`, `artifact_kit`, then ONE `present(book, figure_ids=[...], heading=..., notes=[{figure_id, title, why}])` in their language. `page=...` = PDF page (check `pageless` before page views: EPUB uses `figure_id`/`row`/`chunk_id`/`file_sections`). When `answer` cites a figure, `present` that figure beside printed page.
+- SHOW: never guess a `figure_id`; copy from `answer`, `search_book(book, query=<label>, how="words", kind="figure")`, `read_book`, `artifact_kit`, then ONE `present(book, figure_ids=[...], heading=..., notes=[{figure_id, title, why}])` in their language. `page=...` = PDF page (check `pageless` before page views: EPUB uses `figure_id`/`row`/`chunk_id`/`file_sections`). When `answer` cites a figure, `present` that figure beside printed page, its parts in `steps`, then explain in the same reply.
 - `unconfirmed`/`never-connected`: no viewer is proven on their screen; describe in text, share link; never describe its layout.
+- For a printed title or text itself, use `label=<exact words>` (match case) with `printed_only=true` on `present` or one `move_viewer` on the open figure. A plain label can select the drawing. Keep guides separate.
 - Same-kind updates: `move_viewer(book, figure_id=...)`, `viewer=<id>`, `figure_ids=[...]`, `label=<printed>` (1x; `zoom` if asked), `page`/`file_page`/`page_of` (PDF + `label`), `show="all"`, `read_only=true`, `close=true`. Figure↔Page switch: call `present(book, page=..., label=...)` or `present(book, figure_ids=[...], label=...)`.
 - `move_viewer(book, viewer=<id>, read_only=true)` checks `view`. Unreported, `behind` or stale? Screen unknown. Check `reported`, `age_s`, `visible`, `moved_last` and last reported `person_page` (print) vs `person_file_page` (PDF).
 - `visibility_reason` is current, `last_visibility_reason` describes a return, `previous_visibility_reason` an earlier one, possibly another tab. `scrolled_away` confirms exit from view. `likely_scroll` and `likely_background` are estimates. Never infer a cause from `unknown` or chat scrolling from a fixed pane.
@@ -85,7 +86,7 @@ Batch (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one cal
 - `scope="book"` accepts ONLY `parts=["glossary"]` or `["map"]`; report `missing`.
 - HTML decks: `@media (max-width: 900px)` grids, `min-height: 0; overflow-y: auto` slides, book `style` on `:root`, no heavy figure borders.
 - KG (free): `explore_kg(book, layer=...)` (`auto`|`concept_map`|`structure`|`references`|`entities`; `focus`, `path_from`/`path_to`, `overlays`, `max_nodes`).
-- `study_artifact`: reuse valid signed link verbatim without a tool (same chat, account, scope, book/item; never invent). Books only. Missing/expired: `study_artifact_status` with book and saved key. Omit key if unknown or latest unclear. `action="render"` draws free from `spec={title, layout, state, blocks}` (`studio`|`document`|`slides`|`split`). Put variables in `params` under `state`. Blocks include `narrative`, `controls`, `metrics`, `data_view`, `formula`+`display`, `visual`, `sequence`, `recall`, `book_page`, `book_figure`.
+- `study_artifact`: reuse valid signed link verbatim without a tool (same chat, account, scope, book/item; never invent). Books only. Missing/expired: `study_artifact_status` with book and saved key. Omit key if unknown or latest unclear. `action="render"` draws free from `spec={title, layout, state, blocks}` (`studio`|`document`|`slides`|`split`). Put variables in `params` under `state`. Blocks include `narrative`, `controls`, `metrics`, `data_view`, `formula`+`display`, `visual`, `sequence`, `recall`, `book_page`, `book_figure`. On diagram nodes/edges, set `provenance` to `"book"` only with a verified `page_ref` (else `"ai_derived"`/`"ai_hypothesis"`).
 - Use render for simple calculators. Include a book_figure block only with an exact figure_id from the book.
 - `action="generate"` (`confirm_eur` after quote yes): `kind="compose"`, `layout="studio"` (calculators/simulators; `book` optional; drivable); `kind="live_figure"` (`row` req). Templates not drivable.
 - Free: `drive_artifact(artifact_id=..., commands=[{cmd, ...}])` drives open `compose` (`connected: true`); no `commands` inspects.
